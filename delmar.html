@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Del Mar Swimwear × LPP Media</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Helvetica Neue',Arial,sans-serif;font-weight:300;color:#3d2925;background:#fdfaf9;overflow-x:hidden}
+a{text-decoration:none}
+
+.hero{min-height:100vh;background:linear-gradient(160deg,#f5e8e4 0%,#ede0d8 50%,#e8d5cc 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 24px}
+.badge{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#b07a74;background:rgba(176,122,116,.12);padding:6px 18px;border-radius:100px;margin-bottom:32px;display:inline-block}
+.hero-name{font-family:Georgia,serif;font-size:clamp(60px,15vw,110px);font-style:italic;font-weight:300;color:#7a4f4b;line-height:1;letter-spacing:-.02em}
+.hero-sub{font-size:11px;letter-spacing:.45em;text-transform:uppercase;color:#c9a09a;margin:10px 0 36px}
+.hero-tagline{font-family:Georgia,serif;font-size:clamp(16px,4vw,22px);font-style:italic;color:#3d2925;max-width:500px;line-height:1.6;margin-bottom:28px}
+.divider{width:50px;height:1px;background:#c9a09a;margin:0 auto 28px}
+.hero-body{font-size:13px;color:#9e7570;line-height:1.9;max-width:420px}
+
+.section{padding:72px 24px;max-width:880px;margin:0 auto}
+.s-label{font-size:9px;letter-spacing:.4em;text-transform:uppercase;color:#c9a09a;margin-bottom:10px}
+.s-title{font-family:Georgia,serif;font-size:clamp(26px,6vw,46px);font-style:italic;color:#7a4f4b;margin-bottom:14px;line-height:1.1}
+.s-body{font-size:14px;color:#9e7570;line-height:1.9;max-width:540px;margin-bottom:40px}
+
+.videos-bg{background:linear-gradient(180deg,#fdfaf9 0%,#f5e8e4 100%);padding:72px 24px}
+.video-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;max-width:640px;margin:0 auto}
+.video-card{flex:1 1 130px;max-width:185px;border-radius:14px;aspect-ratio:9/16;position:relative;overflow:hidden}
+.v-overlay{position:absolute;bottom:0;left:0;right:0;padding:14px 10px;background:linear-gradient(transparent,rgba(0,0,0,.45));display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:0 0 14px 14px}
+.v-label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#fff;text-align:center;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.v-sub{font-size:9px;color:rgba(255,255,255,.8);letter-spacing:.1em}
+
+/* TIMER */
+.timer-banner{background:linear-gradient(135deg,#7a4f4b,#c9a09a);padding:18px 24px;text-align:center}
+.timer-inner{max-width:860px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap}
+.timer-text{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+.timer-countdown{display:flex;gap:10px;align-items:center}
+.timer-block{background:rgba(0,0,0,.25);border-radius:8px;padding:8px 12px;text-align:center;min-width:52px}
+.timer-num{font-family:Georgia,serif;font-size:24px;font-style:italic;color:#fff;line-height:1;display:block}
+.timer-unit{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.6);display:block;margin-top:2px}
+.timer-sep{font-size:20px;color:rgba(255,255,255,.4);margin-bottom:8px}
+
+/* PACKAGES */
+.pkg-row{display:flex;gap:18px;flex-wrap:wrap;margin-top:0}
+.pkg{flex:1 1 220px;min-width:200px;border-radius:18px;padding:32px 22px;position:relative;border:1px solid rgba(176,122,116,.2);background:#fdfaf9}
+.pkg.featured{background:linear-gradient(135deg,#7a4f4b,#9a5f5a);border:none}
+.rec-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:#c9a09a;color:#fff;font-size:9px;letter-spacing:.25em;text-transform:uppercase;padding:4px 14px;border-radius:100px;white-space:nowrap}
+.pkg-name{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#c9a09a;margin-bottom:10px}
+.pkg.featured .pkg-name{color:rgba(255,255,255,.65)}
+.old-price{font-size:14px;color:#c9a09a;text-decoration:line-through;margin-bottom:2px;display:block}
+.pkg.featured .old-price{color:rgba(255,255,255,.4)}
+.pkg-price{font-family:Georgia,serif;font-size:46px;font-style:italic;color:#7a4f4b;line-height:1;margin-bottom:2px}
+.pkg.featured .pkg-price{color:#fff}
+.pkg-sup{font-size:18px;vertical-align:super}
+.offer-tag{display:inline-block;background:#c9a09a;color:#fff;font-size:8px;letter-spacing:.15em;text-transform:uppercase;padding:3px 10px;border-radius:100px;margin-bottom:14px}
+.pkg.featured .offer-tag{background:rgba(255,255,255,.25)}
+.pkg-note{font-size:10px;color:#9e7570;margin-bottom:18px}
+.pkg.featured .pkg-note{color:rgba(255,255,255,.5)}
+.pkg-line{height:1px;background:rgba(176,122,116,.12);margin-bottom:14px}
+.pkg.featured .pkg-line{background:rgba(255,255,255,.15)}
+.pkg-desc{font-size:12px;font-style:italic;color:#9e7570;line-height:1.7;margin-bottom:14px}
+.pkg.featured .pkg-desc{color:rgba(255,255,255,.7)}
+.pkg-item{display:flex;gap:7px;padding:6px 0;border-bottom:1px solid rgba(176,122,116,.08);font-size:12px;color:#3d2925}
+.pkg.featured .pkg-item{border-bottom-color:rgba(255,255,255,.07);color:rgba(255,255,255,.85)}
+.dash{color:#c9a09a;flex-shrink:0;margin-top:2px;font-size:10px}
+.pkg.featured .dash{color:rgba(255,255,255,.4)}
+
+.addon-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:0}
+.addon{flex:1 1 180px;min-width:155px;border:1px solid rgba(176,122,116,.15);border-radius:12px;padding:16px 18px;display:flex;align-items:center;gap:12px;background:#fdfaf9}
+.addon-icon{width:38px;height:38px;border-radius:9px;background:#ede0d8;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.addon-name{font-size:12px;color:#3d2925;margin-bottom:2px}
+.addon-price{font-size:13px;color:#b07a74;font-weight:500}
+
+.steps-bg{background:linear-gradient(180deg,#f5e8e4 0%,#fdfaf9 100%);padding:72px 24px}
+.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;max-width:800px;margin:36px auto 0;text-align:center}
+.step-n{font-family:Georgia,serif;font-size:50px;font-style:italic;color:rgba(176,122,116,.22);line-height:1;margin-bottom:8px}
+.step-t{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#7a4f4b;margin-bottom:6px}
+.step-d{font-size:11px;color:#9e7570;line-height:1.7}
+
+.cta{background:linear-gradient(135deg,#7a4f4b,#9a5f5a);padding:90px 24px;text-align:center}
+.cta-title{font-family:Georgia,serif;font-size:clamp(24px,6vw,50px);font-style:italic;font-weight:300;color:#fff;margin-bottom:12px}
+.cta-sub{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:36px}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-w{background:#fff;color:#7a4f4b;padding:12px 30px;border-radius:100px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:500}
+.btn-o{background:transparent;color:rgba(255,255,255,.8);padding:12px 30px;border-radius:100px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;border:1px solid rgba(255,255,255,.3)}
+
+footer{background:#f5e8e4;padding:36px 24px;text-align:center}
+.ft{font-family:Georgia,serif;font-size:20px;font-style:italic;color:#7a4f4b;margin-bottom:4px}
+.fs{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:#c9a09a}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="badge">Propuesta Exclusiva · LPP Media</div>
+  <div class="hero-name">Del Mar</div>
+  <div class="hero-sub">swimwear</div>
+  <div class="hero-tagline">Tu marca de bikinis merece una presencia digital tan hermosa como lo que vendes.</div>
+  <div class="divider"></div>
+  <div class="hero-body">Preparamos esta propuesta para lanzar Del Mar Swimwear con una tienda Shopify que convierte y contenido visual que para el scroll.</div>
+</div>
+
+<!-- VIDEOS -->
+<div class="videos-bg">
+  <div style="max-width:860px;margin:0 auto">
+    <div class="s-label">Muestra de Contenido</div>
+    <div class="s-title">Así se verá tu marca</div>
+    <div class="video-row">
+      <div class="video-card">
+        <video src="https://res.cloudinary.com/dmkx2uowd/video/upload/v1775021547/WhatsApp_Video_2026-03-31_at_9.56.56_PM_1_tiypka.mp4" autoplay loop muted playsinline style="width:100%;height:100%;object-fit:cover;border-radius:14px;display:block"></video>
+        <div class="v-overlay"><div class="v-label">Contenido 01</div><div class="v-sub">Product Showcase</div></div>
+      </div>
+      <div class="video-card">
+        <video src="https://res.cloudinary.com/dmkx2uowd/video/upload/v1775021547/WhatsApp_Video_2026-03-31_at_9.56.56_PM_lo4vob.mp4" autoplay loop muted playsinline style="width:100%;height:100%;object-fit:cover;border-radius:14px;display:block"></video>
+        <div class="v-overlay"><div class="v-label">Contenido 02</div><div class="v-sub">Brand Story</div></div>
+      </div>
+      <div class="video-card">
+        <video src="https://res.cloudinary.com/dmkx2uowd/video/upload/v1775021550/WhatsApp_Video_2026-03-31_at_10.52.09_PM_m55ihf.mp4" autoplay loop muted playsinline style="width:100%;height:100%;object-fit:cover;border-radius:14px;display:block"></video>
+        <div class="v-overlay"><div class="v-label">Contenido 03</div><div class="v-sub">Ad Creative</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TIMER BANNER -->
+<div class="timer-banner">
+  <div class="timer-inner">
+    <div class="timer-text">🔥 Precio de lanzamiento — primer cliente — expira en</div>
+    <div class="timer-countdown">
+      <div class="timer-block"><span class="timer-num" id="td">00</span><span class="timer-unit">días</span></div>
+      <span class="timer-sep">:</span>
+      <div class="timer-block"><span class="timer-num" id="th">00</span><span class="timer-unit">horas</span></div>
+      <span class="timer-sep">:</span>
+      <div class="timer-block"><span class="timer-num" id="tm">00</span><span class="timer-unit">min</span></div>
+      <span class="timer-sep">:</span>
+      <div class="timer-block"><span class="timer-num" id="ts">00</span><span class="timer-unit">seg</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- PACKAGES -->
+<div class="section">
+  <div class="s-label">Servicios & Inversión</div>
+  <div class="s-title">Elige tu paquete de lanzamiento</div>
+  <div class="s-body">Precios especiales de primer trabajo. Esta oferta no se repite.</div>
+  <div class="pkg-row">
+
+    <div class="pkg">
+      <div class="pkg-name">Starter</div>
+      <span class="old-price">Precio regular $1,500</span>
+      <div class="pkg-price"><span class="pkg-sup">$</span>1,000</div>
+      <div class="offer-tag">Oferta de lanzamiento</div>
+      <div class="pkg-line"></div>
+      <div class="pkg-desc">Para lanzar rápido con lo esencial bien hecho.</div>
+      <div class="pkg-item"><span class="dash">—</span>Shopify básico (tema premium + 5 páginas)</div>
+      <div class="pkg-item"><span class="dash">—</span>Configuración de productos y checkout</div>
+      <div class="pkg-item"><span class="dash">—</span>5 piezas de contenido visual</div>
+      <div class="pkg-item"><span class="dash">—</span>Entrega en 7–10 días hábiles</div>
+    </div>
+
+    <div class="pkg featured">
+      <div class="rec-badge">Recomendado</div>
+      <div class="pkg-name">Growth</div>
+      <span class="old-price">Precio regular $2,800</span>
+      <div class="pkg-price"><span class="pkg-sup">$</span>2,000</div>
+      <div class="offer-tag">Oferta de lanzamiento</div>
+      <div class="pkg-line"></div>
+      <div class="pkg-desc">El paquete completo para un lanzamiento que impacte desde día uno.</div>
+      <div class="pkg-item"><span class="dash">—</span>Shopify completo + integraciones</div>
+      <div class="pkg-item"><span class="dash">—</span>Branding aplicado al store</div>
+      <div class="pkg-item"><span class="dash">—</span>15 piezas de contenido visual (fotos + videos)</div>
+      <div class="pkg-item"><span class="dash">—</span>3 creatives para Meta/TikTok</div>
+      <div class="pkg-item"><span class="dash">—</span>Estrategia de lanzamiento en redes</div>
+      <div class="pkg-item"><span class="dash">—</span>Entrega en 14 días hábiles</div>
+    </div>
+
+    <div class="pkg">
+      <div class="pkg-name">Scale</div>
+      <span class="old-price">Precio regular $4,500</span>
+      <div class="pkg-price"><span class="pkg-sup">$</span>3,000</div>
+      <div class="offer-tag">Oferta de lanzamiento</div>
+      <div class="pkg-line"></div>
+      <div class="pkg-desc">Para construir Del Mar como marca premium de largo plazo.</div>
+      <div class="pkg-item"><span class="dash">—</span>Shopify custom + sistema de colecciones</div>
+      <div class="pkg-item"><span class="dash">—</span>Brand identity completo</div>
+      <div class="pkg-item"><span class="dash">—</span>30 piezas de contenido visual + videos</div>
+      <div class="pkg-item"><span class="dash">—</span>Calendario editorial 30 días</div>
+      <div class="pkg-item"><span class="dash">—</span>Setup de campañas publicitarias</div>
+      <div class="pkg-item"><span class="dash">—</span>Soporte post-lanzamiento 30 días</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ADDONS -->
+<div class="section" style="padding-top:0">
+  <div class="s-label">Extras</div>
+  <div class="s-title" style="font-size:clamp(22px,5vw,36px)">Agrega lo que necesitas</div>
+  <div class="addon-row" style="margin-top:24px">
+    <div class="addon"><div class="addon-icon">🎬</div><div><div class="addon-name">Pack 5 piezas adicionales</div><div class="addon-price">$350</div></div></div>
+    <div class="addon"><div class="addon-icon">📱</div><div><div class="addon-name">Manejo de redes (mensual)</div><div class="addon-price">$800/mes</div></div></div>
+    <div class="addon"><div class="addon-icon">📧</div><div><div class="addon-name">Email marketing Klaviyo</div><div class="addon-price">$400</div></div></div>
+    <div class="addon"><div class="addon-icon">🔍</div><div><div class="addon-name">SEO inicial Shopify</div><div class="addon-price">$300</div></div></div>
+  </div>
+</div>
+
+<!-- PROCESS -->
+<div class="steps-bg">
+  <div style="max-width:860px;margin:0 auto;text-align:center">
+    <div class="s-label" style="text-align:center">Cómo Trabajamos</div>
+    <div class="s-title" style="text-align:center">Del contrato al lanzamiento</div>
+    <div class="steps-grid">
+      <div><div class="step-n">01</div><div class="step-t">Onboarding</div><div class="step-d">Revisamos tu visión, productos y estética de marca.</div></div>
+      <div><div class="step-n">02</div><div class="step-t">Contenido</div><div class="step-d">Producimos el contenido visual y lo apruebas tú.</div></div>
+      <div><div class="step-n">03</div><div class="step-t">Build Shopify</div><div class="step-d">Construimos tu tienda lista para vender.</div></div>
+      <div><div class="step-n">04</div><div class="step-t">Lanzamiento</div><div class="step-d">Entrega final y te dejamos vendiendo 🚀</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- REVENUE SHARE -->
+<div style="background:linear-gradient(160deg,#3d2925 0%,#7a4f4b 100%);padding:80px 24px;color:#fff">
+  <div style="max-width:860px;margin:0 auto">
+
+    <div style="font-size:9px;letter-spacing:.4em;text-transform:uppercase;color:rgba(201,160,154,.8);margin-bottom:12px">Nuestro Modelo de Alianza</div>
+    <div style="font-family:Georgia,serif;font-size:clamp(26px,6vw,48px);font-style:italic;font-weight:300;color:#fff;margin-bottom:20px;line-height:1.15">No somos una agencia.<br>Somos tu socio de negocio.</div>
+    <div style="width:50px;height:1px;background:rgba(201,160,154,.4);margin-bottom:28px"></div>
+
+    <p style="font-size:15px;color:rgba(255,255,255,.8);line-height:1.9;max-width:640px;margin-bottom:16px">
+      La mayoría de las agencias te cobran su tarifa, entregan el trabajo, y desaparecen. Lo que pase después con tu negocio — las ventas, el crecimiento, el futuro de la marca — ya no es su problema. <strong style="color:#fff;font-weight:400">Con LPP Media la dinámica es completamente distinta.</strong>
+    </p>
+    <p style="font-size:15px;color:rgba(255,255,255,.8);line-height:1.9;max-width:640px;margin-bottom:16px">
+      Mientras LPP Media esté activamente gestionando tu tienda y tu presencia digital, participamos con un <strong style="color:#f5e8e4;font-weight:500">porcentaje de las ventas que genera tu tienda — entre un 10% y 20%</strong>, ajustado de manera escalonada: a mayor volumen de ventas, menor es el porcentaje. Así que cuanto más crece Del Mar, más favorable se vuelve el acuerdo para ti.
+    </p>
+    <p style="font-size:15px;color:rgba(255,255,255,.8);line-height:1.9;max-width:640px;margin-bottom:16px">
+      Esto nos convierte en el equipo más incentivado que puedas tener. Cada pieza de contenido que creamos, cada optimización que hacemos en la tienda, cada estrategia que ejecutamos — todo está directamente atado a que <em>tú vendas más</em>. No tenemos ningún motivo para hacer un trabajo mediocre.
+    </p>
+    <p style="font-size:15px;color:rgba(255,255,255,.8);line-height:1.9;max-width:640px;margin-bottom:48px">
+      Por eso la inversión inicial es tan accesible. No estamos aquí para cobrar y marcharnos. Estamos aquí porque creemos en el potencial de Del Mar — y queremos una parte de ese éxito. <strong style="color:#f5e8e4;font-weight:400">Cuando Del Mar gana, LPP Media gana. Cuando Del Mar no vende, tampoco nosotros.</strong> Eso es compromiso real.
+    </p>
+
+    <!-- COMPETITOR TABLE -->
+    <div style="font-size:9px;letter-spacing:.35em;text-transform:uppercase;color:rgba(201,160,154,.8);margin-bottom:20px">Lo que otros cobran vs. lo que tú inviertes</div>
+
+    <div style="overflow-x:auto">
+      <table style="width:100%;border-collapse:collapse;font-size:13px;min-width:520px">
+        <thead>
+          <tr>
+            <th style="text-align:left;padding:12px 16px;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.4);font-weight:400;border-bottom:1px solid rgba(255,255,255,.1)">Servicio</th>
+            <th style="text-align:center;padding:12px 16px;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.4);font-weight:400;border-bottom:1px solid rgba(255,255,255,.1)">Agencia Tradicional</th>
+            <th style="text-align:center;padding:12px 16px;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.4);font-weight:400;border-bottom:1px solid rgba(255,255,255,.1)">Freelancer</th>
+            <th style="text-align:center;padding:12px 16px;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#c9a09a;font-weight:500;border-bottom:1px solid rgba(201,160,154,.4);background:rgba(201,160,154,.08)">LPP Media</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:13px 16px;color:rgba(255,255,255,.7);border-bottom:1px solid rgba(255,255,255,.06)">Setup Shopify completo</td>
+            <td style="padding:13px 16px;text-align:center;color:rgba(255,255,255,.5);border-bottom:1px solid rgba(255,255,255,.06)">$5,000 – $20,000</td>
+            <td style="padding:13px 16px;text-align:center;color:rgba(255,255,255,.5);border-bottom:1px solid rgba(255,255,255,.06)">$2,000 – $6,000</td>
+            <td style="padding:13px 16px;text-align:center;color:#f5e8e4;font-weight:500;border-bottom:1px solid rgba(201,160,154,.15);background:rgba(201,160,154,.08)">desde $1,000</td>
+          </tr>
+          <tr>
+            <td style="padding:13px 16px;color:rgba(255,255,255,.7);border-bottom:1px solid rgba(255,255,255,.06)">Contenido visual (10 piezas)</td>
+            <td style="padding:13px 16px;text-align:center;color:rgba(255,255,255,.5);border-bottom:1px solid rgba(255,255,255,.06)">$2,500 – $5,000</td>
+            <td style="padding:13px 16px;text-align:center;color:rgba(255,255,255,.5);border-bottom:1px solid rgba(255,255,255,.06)">$1,500 – $3,000</td>
+            <td style="padding:13px 16px;text-align:center;color:#f5e8e4;font-weight:500;border-bottom:1px solid rgba(201,160,154,.15);background:rgba(201,160,154,.08)">incluido</td>
+          </tr>
+          <tr>
+            <td style="padding:13px 16px;color:rgba(255,255,255,.7);border-bottom:1px solid rgba(255,255,255,.06)">Videos para anuncios (3 piezas)</td>
+            <td style="padding:13px 16px;text-align:center;color:rgba(255,255,255,.5);border-bottom:1px solid rgba(255,255,255,.06)">$1,500 – $4,500</td>
+            <td style="padding:13px 16px;text-align:center;color:rgba(255,255,255,.5);border-bottom:1px solid rgba(255,255,255,.06)">$750 – $2,000</td>
+            <td style="padding:13px 16px;text-align:center;color:#f5e8e4;font-weight:500;border-bottom:1px solid rgba(201,160,154,.15);background:rgba(201,160,154,.08)">incluido</td>
+          </tr>
+          <tr>
+            <td style="padding:13px 16px;color:rgba(255,255,255,.7);border-bottom:1px solid rgba(255,255,255,.06)">Manejo de redes (mensual)</td>
+            <td style="padding:13px 16px;text-align:center;color:rgba(255,255,255,.5);border-bottom:1px solid rgba(255,255,255,.06)">$3,000 – $8,000/mes</td>
+            <td style="padding:13px 16px;text-align:center;color:rgba(255,255,255,.5);border-bottom:1px solid rgba(255,255,255,.06)">$1,000 – $2,500/mes</td>
+            <td style="padding:13px 16px;text-align:center;color:#f5e8e4;font-weight:500;border-bottom:1px solid rgba(201,160,154,.15);background:rgba(201,160,154,.08)">$800/mes</td>
+          </tr>
+          <tr>
+            <td style="padding:13px 16px;color:rgba(255,255,255,.7)">Comprometidos con tus resultados</td>
+            <td style="padding:13px 16px;text-align:center;color:#c0756f">✗ No</td>
+            <td style="padding:13px 16px;text-align:center;color:#c0756f">✗ No</td>
+            <td style="padding:13px 16px;text-align:center;color:#a8d5a2;font-weight:500;background:rgba(201,160,154,.08)">✓ 100%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="margin-top:32px;background:rgba(245,232,228,.08);border:1px solid rgba(201,160,154,.25);border-radius:14px;padding:24px 28px;max-width:640px">
+      <div style="font-family:Georgia,serif;font-size:18px;font-style:italic;color:#f5e8e4;margin-bottom:10px">"Invertiste en tu marca. Nosotros invertimos en tus resultados. La única forma en que esto funciona — es que Del Mar tenga éxito."</div>
+      <div style="font-size:11px;color:rgba(201,160,154,.8);letter-spacing:.1em">— LPP Media & Entertainment</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta">
+  <div class="cta-title">¿Lista para lanzar Del Mar?</div>
+  <div class="cta-sub">Spots limitados · Precio de lanzamiento por tiempo limitado</div>
+  <div class="cta-btns">
+    <a href="https://wa.me/1XXXXXXXXXX" class="btn-w">Hablemos ahora →</a>
+    <a href="mailto:hello@lppmedia.com" class="btn-o">Enviar email</a>
+  </div>
+</div>
+
+<footer>
+  <div class="ft">LPP Media</div>
+  <div class="fs">& Entertainment · Digital Agency</div>
+</footer>
+
+<script>
+// Timer — 72 horas desde que se carga la página por primera vez
+var key = 'delmar_deadline';
+var stored = localStorage.getItem(key);
+var deadline;
+if (stored) {
+  deadline = parseInt(stored);
+} else {
+  deadline = Date.now() + 72 * 60 * 60 * 1000;
+  localStorage.setItem(key, deadline);
+}
+function pad(n){ return n < 10 ? '0'+n : n; }
+function tick(){
+  var diff = deadline - Date.now();
+  if (diff <= 0) {
+    document.getElementById('td').textContent = '00';
+    document.getElementById('th').textContent = '00';
+    document.getElementById('tm').textContent = '00';
+    document.getElementById('ts').textContent = '00';
+    return;
+  }
+  var d = Math.floor(diff / 86400000);
+  var h = Math.floor((diff % 86400000) / 3600000);
+  var m = Math.floor((diff % 3600000) / 60000);
+  var s = Math.floor((diff % 60000) / 1000);
+  document.getElementById('td').textContent = pad(d);
+  document.getElementById('th').textContent = pad(h);
+  document.getElementById('tm').textContent = pad(m);
+  document.getElementById('ts').textContent = pad(s);
+}
+tick();
+setInterval(tick, 1000);
+</script>
+</body>
+</html>
